@@ -1,0 +1,44 @@
+*** SPICE deck for cell telopamp{lay} from library Telescopic_OP_AMP2
+*** Created on Tue Apr 14, 2026 17:00:10
+*** Last revised on Wed Apr 15, 2026 01:39:39
+*** Written on Wed Apr 15, 2026 01:40:13 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** TOP LEVEL CELL: telopamp{lay}
+Mnmos@10 net@9 Vb net@38 gnd NMOS1 L=0.2U W=1.6U AS=2.135P AD=2.51P PS=13.1U PD=15.6U
+Mnmos@12 net@38 Vp net@164 gnd NMOS3 L=0.2U W=1.6U AS=2.21P AD=2.135P PS=13.6U PD=13.1U
+Mnmos@13 net@59 Vn net@164 gnd NMOS4 L=0.2U W=1.6U AS=2.21P AD=2.21P PS=13.6U PD=13.6U
+Mnmos@14 net@164 Vc gnd gnd NMOS5 L=0.2U W=1.6U AS=31.025P AD=2.21P PS=65.9U PD=13.6U
+Mnmos@15 Vout Vb net@59 gnd NMOS2 L=0.2U W=1.6U AS=2.21P AD=2.135P PS=13.6U PD=13.1U
+Mpmos@8 net@2 net@9 net@9 vdd PMOS3 L=0.2U W=1.6U AS=2.51P AD=2.585P PS=15.6U PD=16.1U
+Mpmos@9 net@1 net@9 Vout vdd PMOS4 L=0.2U W=1.6U AS=2.135P AD=2.435P PS=13.1U PD=15.1U
+Mpmos@10 vdd net@2 net@2 vdd PMOS1 L=0.2U W=1.6U AS=2.585P AD=16.655P PS=16.1U PD=40U
+Mpmos@11 vdd net@2 net@1 vdd PMOS2 L=0.2U W=1.6U AS=2.435P AD=16.655P PS=15.1U PD=40U
+
+* Spice Code nodes in cell cell 'telopamp{lay}'
+* Power supply 
+vdd vdd 0 dc 1.8
+* Differential AC input (correct)
+vinp vp 0 dc 0.9 ac 1
+vinn vn 0 dc 0.9 ac -1
+* Bias voltages
+vb vb 0 dc 0.9
+vc vc 0 dc 0.5
+* AC analysis ONLY
+.ac dec 10 1 1e9
+* Load capacitor (IMPORTANT)
+cload vout 0 1p
+* Model mapping
+.model nmos1 NMOS
+.model nmos2 NMOS
+.model nmos3 NMOS
+.model nmos4 NMOS
+.model nmos5 NMOS
+.model pmos1 PMOS
+.model pmos2 PMOS
+.model pmos3 PMOS
+.model pmos4 PMOS
+* Model file
+.include C:/Users/Dell/Downloads/C5_models.txt
+.END

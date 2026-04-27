@@ -1,0 +1,24 @@
+* Power supply 
+vdd vdd 0 dc 1.8
+* Differential AC input (correct)
+vinp vp 0 dc 0.9 ac 1
+vinn vn 0 dc 0.9 ac -1
+* Bias voltages
+vb vb 0 dc 0.9
+vc vc 0 dc 0.5
+* AC analysis ONLY
+.ac dec 10 1 1e9
+* Load capacitor (IMPORTANT)
+cload vout 0 1p
+* Model mapping
+.model nmos1 NMOS
+.model nmos2 NMOS
+.model nmos3 NMOS
+.model nmos4 NMOS
+.model nmos5 NMOS
+.model pmos1 PMOS
+.model pmos2 PMOS
+.model pmos3 PMOS
+.model pmos4 PMOS
+* Model file
+.include C:/Users/Dell/Downloads/C5_models.txt
